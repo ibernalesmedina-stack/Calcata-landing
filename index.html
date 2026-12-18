@@ -108,7 +108,7 @@ a{color:#127F89}a:hover{color:#0B5A61}
 <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #111111">{{p.nombre}}</h3>
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; color: #4A5A66">{{p.mineral}}</p>
 <div style="margin-top: auto; display: flex; align-items: baseline; gap: 6px; padding-top: 16px; border-top: 1px solid #E4EEF0">
-<span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 32px; color: #111111">{{p.km}}</span>
+<span class="km-count" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 32px; color: #111111; font-variant-numeric: tabular-nums">{{p.km}}</span>
 <span style="font-size: 14px; color: #4A5A66">km de Copiapó</span>
 </div>
 </article>
@@ -222,6 +222,42 @@ const porDistancia = prospectos.slice().sort((a, b) => a.km - b.km).map((p) => (
 return { prospectos, porDistancia };
 }
 }
+</script>
+<script>
+/* Contador de km: cada número sube de 0 a su valor al entrar en pantalla */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = new WeakSet();
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      run(e.target);
+    });
+  }, { threshold: 0.6 }) : null;
+  function run(el) {
+    var end = parseInt(el.dataset.km, 10), dur = 1400 + end * 4, t0 = Date.now();
+    (function step() {
+      var k = Math.min((Date.now() - t0) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) setTimeout(step, 16);
+    })();
+  }
+  function scan() {
+    document.querySelectorAll('.km-count').forEach(function (el) {
+      if (seen.has(el)) return;
+      var n = parseInt(el.textContent, 10);
+      if (isNaN(n)) return;
+      seen.add(el);
+      if (reduce || !io) return;
+      el.dataset.km = n;
+      el.textContent = '0';
+      io.observe(el);
+    });
+  }
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', scan);
+})();
 </script>
 </body>
 </html>
