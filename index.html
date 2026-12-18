@@ -41,6 +41,10 @@ a{color:#127F89}a:hover{color:#0B5A61}
 .pin-pulse{animation:pinPulse 2s ease-out infinite}
 @keyframes pinPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 @media (prefers-reduced-motion: reduce){.pin,.pin-pulse{animation:none;transition:none}}
+.chile-strip{flex:0 0 180px;background:#E9773E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;padding:56px 0;box-sizing:border-box}
+.chile-map{height:480px;width:auto;display:block}
+.chile-label{writing-mode:vertical-rl;transform:rotate(180deg);color:#FFFFFF;font-family:Archivo,sans-serif;font-weight:600;letter-spacing:0.6em;font-size:14px}
+@media (max-width:760px){.chile-strip{flex-basis:100%;flex-direction:row;gap:24px;padding:24px}.chile-map{height:180px}.chile-label{writing-mode:horizontal-tb;transform:none}}
 .hero-bg{background-image:url(./assets/5653f7d8230d28a5c8e70d41ccf9a2d0.jpg);background-size:cover;background-position:center}
 </style>
 </helmet>
@@ -61,8 +65,9 @@ a{color:#127F89}a:hover{color:#0B5A61}
 </header>
 
 <section id="inicio" class="hero-bg" style="position: relative; display: flex; flex-wrap: wrap; min-height: 640px">
-<div style="flex: 0 0 96px; background: #E9773E; display: flex; align-items: center; justify-content: center">
-<span style="writing-mode: vertical-rl; transform: rotate(180deg); color: #FFFFFF; font-family: Archivo, sans-serif; font-weight: 600; letter-spacing: 0.6em; font-size: 14px">CHILE</span>
+<div class="chile-strip">
+<img class="chile-map" src="./assets/chile.svg" alt="Mapa de Chile con Copiapó marcado">
+<span class="chile-label">CHILE</span>
 </div>
 <div style="flex: 999 1 560px; min-width: 0; padding: 72px 48px; display: flex; align-items: center">
 <div style="max-width: 1120px; width: 100%; margin: 0 auto; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 56px; box-sizing: border-box; box-shadow: 0 30px 60px rgba(10,30,45,0.25)">
