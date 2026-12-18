@@ -254,12 +254,31 @@ return { prospectos, porDistancia };
     if (el.classList.contains('km-count')) { el._run = (el._run || 0) + 1; el.textContent = '0'; }
     else el.classList.remove('vis');
   }
+  /* Se vigila un contenedor que no se mueve (no el elemento animado): si se vigilara
+     el propio elemento, su desplazamiento inicial podría sacarlo del área visible y
+     reiniciarlo sin fin (pasaba con el pin de Laguna Verde, junto al borde del mapa). */
+  var ANIM = '.gem, .reveal, .map-reveal, .pin';
+  var groups = new Map(), inView = new Set();
+  function anchor(el) {
+    if (el.classList.contains('km-count')) return el;
+    var a = el.parentNode, up;
+    while (a && a.closest && (up = a.closest(ANIM))) a = up.parentNode;
+    return a;
+  }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.intersectionRatio >= 0.15 || (e.isIntersecting && e.intersectionRect.height > 80)) enter(e.target);
-      else if (!e.isIntersecting) leave(e.target);
+      var els = groups.get(e.target) || [];
+      if (e.intersectionRatio >= 0.15 || (e.isIntersecting && e.intersectionRect.height > 80)) { inView.add(e.target); els.forEach(enter); }
+      else if (!e.isIntersecting) { inView.delete(e.target); els.forEach(leave); }
     });
   }, { threshold: [0, 0.15] });
+  function watch(el) {
+    var a = anchor(el); if (!a) return;
+    var g = groups.get(a);
+    if (!g) { groups.set(a, g = []); io.observe(a); }
+    else if (inView.has(a)) enter(el);
+    g.push(el);
+  }
 
   /* Escalonado: los elementos hermanos entran uno tras otro */
   function stagger(el) {
@@ -285,7 +304,7 @@ return { prospectos, porDistancia };
       }
       seen.add(el);
       stagger(el);
-      io.observe(el);
+      watch(el);
     });
   }
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
