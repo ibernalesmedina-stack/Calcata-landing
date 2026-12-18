@@ -26,7 +26,9 @@ a{color:#127F89}a:hover{color:#0B5A61}
 @keyframes rise{from{opacity:0;transform:translateY(36px)}}
 .gem{animation:gemIn .9s cubic-bezier(.2,.7,.2,1) both}
 .float{animation:floaty 7s ease-in-out infinite}
-.bar{transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 20% cover 45%}
+.bar{transform-origin:left}
+.bars-js .bar{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.bars-js .bar.lleno{transform:none}
 .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
 @media (prefers-reduced-motion: reduce){.gem,.float,.bar,.reveal{animation:none}.gem img{animation:none;transition:none}}
 .cta{transition:transform .25s ease,box-shadow .25s ease}.cta:hover{transform:scale(1.1);box-shadow:0 12px 28px rgba(185,83,30,.35)}
@@ -255,8 +257,29 @@ return { prospectos, porDistancia };
       io.observe(el);
     });
   }
-  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
-  document.addEventListener('DOMContentLoaded', scan);
+  /* Barras de distancia: se llenan una tras otra al llegar a la sección */
+  var barIO = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      barIO.unobserve(e.target);
+      e.target.querySelectorAll('.bar').forEach(function (b, i) {
+        setTimeout(function () { b.classList.add('lleno'); }, 150 + i * 180);
+      });
+    });
+  }, { threshold: 0.35 }) : null;
+  if (barIO) document.documentElement.classList.add('bars-js');
+  var barSeen = new WeakSet();
+  function scanBars() {
+    if (!barIO) return;
+    var sec = document.getElementById('ubicacion');
+    if (!sec || barSeen.has(sec) || !sec.querySelector('.bar')) return;
+    barSeen.add(sec);
+    barIO.observe(sec.querySelector('.bar').closest('div[style*="column"]').parentNode);
+  }
+  var _scan = scan;
+  scan = function () { _scan(); scanBars(); };
+  new MutationObserver(function () { scan(); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', function () { scan(); });
 })();
 </script>
 </body>
