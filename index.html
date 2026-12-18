@@ -24,21 +24,16 @@ a{color:#127F89}a:hover{color:#0B5A61}
 @keyframes floaty{50%{transform:translateY(-12px) rotate(6deg)}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(36px)}}
-.gem{animation:gemIn .9s cubic-bezier(.2,.7,.2,1) both}
 .float{animation:floaty 7s ease-in-out infinite}
 .bar{transform-origin:left}
-.bars-js .bar{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.bars-js .bar.lleno{transform:none}
-.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
 @media (prefers-reduced-motion: reduce){.gem,.float,.bar,.reveal{animation:none}.gem img{animation:none;transition:none}}
 .cta{transition:transform .25s ease,box-shadow .25s ease}.cta:hover{transform:scale(1.1);box-shadow:0 12px 28px rgba(185,83,30,.35)}
 @media (prefers-reduced-motion: reduce){.cta{transition:none}}
 .wa{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease}.wa:hover,.wa:focus-visible{transform:scale(1.12);box-shadow:0 10px 24px rgba(37,211,102,.35);background:#1EBE5A !important}
 @media (prefers-reduced-motion: reduce){.wa{transition:none}}
 @keyframes mapIn{from{opacity:0;transform:translateY(80px) scale(.92) rotate(-2deg)}}
-.map-reveal{animation:mapIn linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
 @media (prefers-reduced-motion: reduce){.map-reveal{animation:none}}
-.pin{filter:drop-shadow(0 4px 6px rgba(10,30,45,.35));animation:pinDrop linear both;animation-timeline:view();transition:transform .2s ease}.pin:hover{transform:translateY(-6px) scale(1.15)}
+.pin{filter:drop-shadow(0 4px 6px rgba(10,30,45,.35));transition:transform .2s ease}.pin:hover{transform:translateY(-6px) scale(1.15)}
 @keyframes pinDrop{0%{opacity:0;transform:translateY(-60px)}60%{opacity:1;transform:translateY(4px)}80%{transform:translateY(-4px)}100%{opacity:1;transform:none}}
 .pin-pulse{animation:pinPulse 2s ease-out infinite}
 @keyframes pinPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
@@ -47,6 +42,14 @@ a{color:#127F89}a:hover{color:#0B5A61}
 .chile-map{height:480px;width:auto;display:block}
 .chile-label{writing-mode:vertical-rl;transform:rotate(180deg);color:#FFFFFF;font-family:Archivo,sans-serif;font-weight:600;letter-spacing:0.6em;font-size:14px}
 @media (max-width:760px){.chile-strip{flex-basis:100%;flex-direction:row;gap:24px;padding:24px}.chile-map{height:180px}.chile-label{writing-mode:horizontal-tb;transform:none}}
+/* Animaciones al entrar en pantalla: se reinician al salir y se repiten al volver (clase .vis puesta por JS) */
+.anim-js .gem:not(.vis),.anim-js .reveal:not(.vis),.anim-js .map-reveal:not(.vis),.anim-js .pin:not(.vis){opacity:0}
+.anim-js .gem.vis{animation:gemIn .9s cubic-bezier(.2,.7,.2,1) backwards}
+.anim-js .reveal.vis{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.anim-js .map-reveal.vis{animation:mapIn 1s cubic-bezier(.2,.7,.2,1) backwards}
+.anim-js .pin.vis{animation:pinDrop .9s ease-out backwards}
+.anim-js .bar{transform:scaleX(0)}
+.anim-js .bar.vis{transform:none;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .hero-bg{background-image:url(./assets/5653f7d8230d28a5c8e70d41ccf9a2d0.jpg);background-size:cover;background-position:center}
 </style>
 </helmet>
@@ -137,11 +140,11 @@ a{color:#127F89}a:hover{color:#0B5A61}
 <div style="overflow: hidden; border-radius: 12px">
 <div class="breathe" style="position: relative">
 <img src="./assets/a40e62cdb9b807a4f3e60b6dbc5f67e2.png" alt="Mapa de la Región de Atacama con los prospectos Fe Blanca, Moly 4-5-6, Maricunga, Laguna Verde y Pircas Negras en torno a Copiapó" style="width: 100%; height: auto; display: block">
-<div class="pin" role="img" aria-label="Fe Blanca" title="Fe Blanca" style="animation-range: cover 10% cover 25%; position: absolute; left: 36.7%; top: 20.5%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 0.0s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(233,119,62,.5)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#E9773E" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
-<div class="pin" role="img" aria-label="Moly 4-5-6" title="Moly 4-5-6" style="animation-range: cover 14% cover 29%; position: absolute; left: 51.2%; top: 18.3%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 0.4s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(61,191,201,.5)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#3DBFC9" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
-<div class="pin" role="img" aria-label="Maricunga" title="Maricunga" style="animation-range: cover 18% cover 33%; position: absolute; left: 67.0%; top: 25.4%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 0.8s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(22,50,74,.45)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#16324A" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
-<div class="pin" role="img" aria-label="Pircas Negras" title="Pircas Negras" style="animation-range: cover 22% cover 37%; position: absolute; left: 62.9%; top: 63.9%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 1.2s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(61,191,201,.5)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#3DBFC9" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
-<div class="pin" role="img" aria-label="Laguna Verde" title="Laguna Verde" style="animation-range: cover 26% cover 41%; position: absolute; left: 87.1%; top: 10.2%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 1.6s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(22,50,74,.45)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#16324A" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
+<div class="pin" role="img" aria-label="Fe Blanca" title="Fe Blanca" style="position: absolute; left: 36.7%; top: 20.5%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 0.0s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(233,119,62,.5)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#E9773E" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
+<div class="pin" role="img" aria-label="Moly 4-5-6" title="Moly 4-5-6" style="position: absolute; left: 51.2%; top: 18.3%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 0.4s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(61,191,201,.5)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#3DBFC9" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
+<div class="pin" role="img" aria-label="Maricunga" title="Maricunga" style="position: absolute; left: 67.0%; top: 25.4%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 0.8s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(22,50,74,.45)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#16324A" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
+<div class="pin" role="img" aria-label="Pircas Negras" title="Pircas Negras" style="position: absolute; left: 62.9%; top: 63.9%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 1.2s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(61,191,201,.5)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#3DBFC9" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
+<div class="pin" role="img" aria-label="Laguna Verde" title="Laguna Verde" style="position: absolute; left: 87.1%; top: 10.2%; width: 30px; height: 40px; margin-left: -15px; margin-top: -40px"><span class="pin-pulse" style="animation-delay: 1.6s; position: absolute; left: 5px; bottom: -6px; width: 20px; height: 10px; border-radius: 50%; background: rgba(22,50,74,.45)"></span><svg aria-hidden="true" width="30" height="40" viewBox="0 0 30 40" style="position: relative; display: block"><path d="M15 39C15 39 28 24 28 14A13 13 0 0 0 2 14C2 24 15 39 15 39Z" fill="#16324A" stroke="#FFFFFF" stroke-width="2"></path><circle cx="15" cy="14" r="5" fill="#FFFFFF"></circle></svg></div>
 </div>
 </div>
 </div>
@@ -226,60 +229,67 @@ return { prospectos, porDistancia };
 }
 </script>
 <script>
-/* Contador de km: cada número sube de 0 a su valor al entrar en pantalla */
+/* Dinamismo del sitio: cada animación corre al entrar en pantalla, se reinicia al
+   salir y se repite cada vez que el elemento vuelve a aparecer. */
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('anim-js');
+  var SEL = '.gem, .reveal, .map-reveal, .pin, .bar, .km-count';
   var seen = new WeakSet();
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      run(e.target);
-    });
-  }, { threshold: 0.6 }) : null;
-  function run(el) {
-    var end = parseInt(el.dataset.km, 10), dur = 1400 + end * 4, t0 = Date.now();
+
+  function count(el) {
+    var end = +el.dataset.km, dur = 1400 + end * 4, t0 = Date.now(), id = (el._run = (el._run || 0) + 1);
     (function step() {
+      if (el._run !== id) return;
       var k = Math.min((Date.now() - t0) / dur, 1);
       el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
       if (k < 1) setTimeout(step, 16);
     })();
   }
+  function enter(el) {
+    if (el.classList.contains('km-count')) count(el);
+    else el.classList.add('vis');
+  }
+  function leave(el) {
+    if (el.classList.contains('km-count')) { el._run = (el._run || 0) + 1; el.textContent = '0'; }
+    else el.classList.remove('vis');
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.intersectionRatio >= 0.15 || (e.isIntersecting && e.intersectionRect.height > 80)) enter(e.target);
+      else if (!e.isIntersecting) leave(e.target);
+    });
+  }, { threshold: [0, 0.15] });
+
+  /* Escalonado: los elementos hermanos entran uno tras otro */
+  function stagger(el) {
+    if (el.classList.contains('gem') || el.classList.contains('km-count')) return;
+    var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.className === el.className; });
+    var i = sibs.indexOf(el);
+    if (el.classList.contains('bar')) {
+      var row = el.parentNode.parentNode, rows = Array.prototype.slice.call(row.parentNode.children);
+      el.style.transitionDelay = (0.15 + rows.indexOf(row) * 0.18) + 's';
+    } else if (el.classList.contains('pin')) {
+      el.style.animationDelay = (0.4 + i * 0.15) + 's';
+    } else if (i > 0) {
+      el.style.animationDelay = (i * 0.1) + 's';
+    }
+  }
   function scan() {
-    document.querySelectorAll('.km-count').forEach(function (el) {
-      if (seen.has(el)) return;
-      var n = parseInt(el.textContent, 10);
-      if (isNaN(n)) return;
+    document.querySelectorAll(SEL).forEach(function (el) {
+      if (seen.has(el) || el.closest('template')) return;
+      if (el.classList.contains('km-count')) {
+        var n = parseInt(el.textContent, 10);
+        if (isNaN(n)) return;
+        el.dataset.km = n; el.textContent = '0';
+      }
       seen.add(el);
-      if (reduce || !io) return;
-      el.dataset.km = n;
-      el.textContent = '0';
+      stagger(el);
       io.observe(el);
     });
   }
-  /* Barras de distancia: se llenan una tras otra al llegar a la sección */
-  var barIO = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      barIO.unobserve(e.target);
-      e.target.querySelectorAll('.bar').forEach(function (b, i) {
-        setTimeout(function () { b.classList.add('lleno'); }, 150 + i * 180);
-      });
-    });
-  }, { threshold: 0.35 }) : null;
-  if (barIO) document.documentElement.classList.add('bars-js');
-  var barSeen = new WeakSet();
-  function scanBars() {
-    if (!barIO) return;
-    var sec = document.getElementById('ubicacion');
-    if (!sec || barSeen.has(sec) || !sec.querySelector('.bar')) return;
-    barSeen.add(sec);
-    barIO.observe(sec.querySelector('.bar').closest('div[style*="column"]').parentNode);
-  }
-  var _scan = scan;
-  scan = function () { _scan(); scanBars(); };
-  new MutationObserver(function () { scan(); }).observe(document.documentElement, { childList: true, subtree: true });
-  document.addEventListener('DOMContentLoaded', function () { scan(); });
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', scan);
 })();
 </script>
 </body>
